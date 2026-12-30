@@ -934,87 +934,68 @@
 
         }
 
-        // Login
+// Login
 
-        elemento("formLogin").addEventListener("submit", evento => {
+elemento("formLogin").addEventListener("submit", evento => {
 
-            evento.preventDefault();
+    evento.preventDefault();
 
-            const senha = elemento("senha").value;
+    const senha = elemento("senha").value;
 
-            if (senha === SENHA_ADMIN) {
+    if (senha === SENHA_ADMIN) {
 
-                perfil = "admin";
+        perfil = "admin";
 
-            } else if (senha === SENHA_DIACONO) {
+    } else if (senha === SENHA_DIACONO) {
 
-                perfil = "diacono";
+        perfil = "diacono";
 
-            } else {
+    } else {
 
-                elemento("erroLogin").textContent = "Senha incorreta.";
+        elemento("erroLogin").textContent = "Senha incorreta.";
+        return;
 
-                return;
+    }
 
-            }
+    autenticado = true;
 
-            autenticado = true;
+    elemento("login").close();
 
-            elemento("login").close();
-
-            abrirAdmin();
-
-        });
-
-        evento.preventDefault();
-
-        if (elemento("senha").value === SENHA_ADMIN) {
-
-            autenticado = true;
-
-            elemento("login").close();
-
-            abrirAdmin();
-
-        } else {
-
-            elemento("erroLogin").textContent = "Senha incorreta.";
-
-        }
+    abrirAdmin();
 
 });
 
-        function abrirAdmin() {
+function abrirAdmin() {
 
-            if (!autenticado) {
+    if (!autenticado) {
 
-                elemento("senha").value = "";
-                elemento("erroLogin").textContent = "";
-                elemento("login").showModal();
+        elemento("senha").value = "";
+        elemento("erroLogin").textContent = "";
+        elemento("login").showModal();
 
-                return;
+        return;
 
-            }
+    }
 
-            elemento("vitrine").hidden = true;
-            elemento("admin").hidden = false;
+    elemento("vitrine").hidden = true;
+    elemento("admin").hidden = false;
 
-            renderizarAdmin();
+    renderizarAdmin();
 
-            window.scrollTo(0, 0);
+    window.scrollTo(0, 0);
 
-        }
+}
 
-        function abrirVitrine() {
+function abrirVitrine() {
 
-            elemento("admin").hidden = true;
-            elemento("vitrine").hidden = false;
+    elemento("admin").hidden = true;
+    elemento("vitrine").hidden = false;
 
-            renderizarCatalogo();
+    renderizarCatalogo();
 
-            window.scrollTo(0, 0);
+    window.scrollTo(0, 0);
 
-        }
+}
 
 function sair() {
 
@@ -1025,11 +1006,11 @@ function sair() {
 
 }
 
-        // Painel administrativo
+// Painel administrativo
 
 function renderizarAdmin() {
 
-if (!autenticado || perfil !== "admin") return;
+    if (!autenticado) return;
 
     const administrador = perfil === "admin";
 
@@ -1110,109 +1091,24 @@ if (!autenticado || perfil !== "admin") return;
 
 }
 
-if (!autenticado || perfil !== "admin") return;
+// Alterar disponibilidade
 
-            elemento("total").textContent = moveis.length;
+function alterarStatus(id) {
 
-            elemento("disponiveis").textContent =
-                moveis.filter(m => !m.vendido).length;
+    if (!autenticado) return;
 
-            elemento("vendidos").textContent =
-                moveis.filter(m => m.vendido).length;
+    const movel = moveis.find(m => m.id === id);
 
-            const lista = elemento("listaAdmin");
+    if (!movel) return;
 
-            lista.innerHTML = "";
+    movel.vendido = !movel.vendido;
 
-            moveis.forEach(movel => {
+    salvar();
 
-                const item = document.createElement("div");
+    renderizarAdmin();
+    renderizarCatalogo();
 
-                item.className = "admin-item";
-
-                item.innerHTML = `
-            <img src="${escapar(movel.fotos[0])}">
-
-            <div class="admin-info">
-
-                <h3>${escapar(movel.nome)}</h3>
-
-                <span class="status ${movel.vendido ? "vendido" : "disponivel"
-                    }">
-
-                    ${movel.vendido ? "Vendido" : "Disponível"}
-
-                </span>
-
-            </div>
-
-            <div class="acoes">
-
-                <button class="secundario editar">
-                    Editar
-                </button>
-
-                <button class="botao alterar">
-                    ${movel.vendido ? "Reativar" : "Marcar vendido"}
-                </button>
-
-                <button class="excluir">
-                    Excluir
-                </button>
-
-            </div>
-        `;
-
-                item.querySelector(".editar").onclick =
-                    () => editarMovel(movel.id);
-
-                item.querySelector(".alterar").onclick =
-                    () => alterarStatus(movel.id);
-
-                item.querySelector(".excluir").onclick =
-                    () => excluirMovel(movel.id);
-
-                lista.appendChild(item);
-
-            });
-
-        }
-
-        // Alterar disponibilidade
-
-        function alterarStatus(id) {
-
-if (!autenticado || perfil !== "admin") return;
-
-            const movel = moveis.find(m => m.id === id);
-
-            if (!movel) return;
-
-            movel.vendido = !movel.vendido;
-
-            salvar();
-
-            renderizarAdmin();
-            renderizarCatalogo();
-
-        }
-
-        // Excluir
-
-        function excluirMovel(id) {
-
-if (!autenticado || perfil !== "admin") return;
-
-            if (!confirm("Deseja excluir este móvel?")) return;
-
-            moveis = moveis.filter(m => m.id !== id);
-
-            salvar();
-
-            renderizarAdmin();
-            renderizarCatalogo();
-
-        }
+}
 
         // Novo móvel
 
