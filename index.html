@@ -1,778 +1,774 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Marcenaria Artesanal</title>
-
-<style>
-:root {
-    --marrom: #67472f;
-    --fundo: #faf7f0;
-    --texto: #302820;
-    --verde: #32644a;
-    --borda: #e5ded3;
-}
-
-* {
-    box-sizing: border-box;
-}
-
-body {
-    margin: 0;
-    font-family: Arial, sans-serif;
-    background: var(--fundo);
-    color: var(--texto);
-}
-
-button, input, textarea {
-    font: inherit;
-}
-
-button {
-    cursor: pointer;
-}
-
-[hidden] {
-    display: none !important;
-}
-
-/* Cabeçalho */
-
-header {
-    background: white;
-    padding: 20px 6%;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 15px;
-    border-bottom: 1px solid var(--borda);
-}
-
-.logo {
-    font-family: Georgia, serif;
-    font-size: 26px;
-    font-weight: bold;
-}
-
-.logo small {
-    display: block;
-    font-family: Arial, sans-serif;
-    font-size: 11px;
-    letter-spacing: 4px;
-    margin-top: 5px;
-}
-
-nav {
-    display: flex;
-    gap: 15px;
-}
-
-nav button {
-    border: none;
-    background: transparent;
-    color: var(--texto);
-}
-
-/* Apresentação */
-
-.hero {
-    display: grid;
-    grid-template-columns: 1fr 1.2fr;
-    background: #eee6da;
-    min-height: 410px;
-}
-
-.hero-texto {
-    padding: 60px 12%;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: flex-start;
-}
-
-.hero h1 {
-    font-family: Georgia, serif;
-    font-size: clamp(40px, 5vw, 72px);
-    margin: 0 0 20px;
-}
-
-.hero h1 em {
-    color: var(--marrom);
-}
-
-.hero p {
-    color: #746a60;
-    line-height: 1.7;
-    margin-bottom: 25px;
-}
-
-.hero img {
-    width: 100%;
-    height: 100%;
-    min-height: 350px;
-    object-fit: cover;
-}
-
-/* Botões */
-
-.botao {
-    background: var(--marrom);
-    border: none;
-    color: white;
-    padding: 13px 20px;
-    border-radius: 6px;
-    text-decoration: none;
-    font-weight: bold;
-}
-
-.botao:hover {
-    background: #503522;
-}
-
-.botao:disabled {
-    background: #dedbd6;
-    color: #888;
-    cursor: not-allowed;
-}
-
-.secundario {
-    border: 1px solid var(--borda);
-    background: white;
-    padding: 10px 15px;
-    border-radius: 6px;
-}
-
-/* Catálogo */
-
-.conteudo {
-    max-width: 1250px;
-    margin: auto;
-    padding: 50px 24px;
-}
-
-.titulo {
-    font-family: Georgia, serif;
-    font-size: 34px;
-    margin: 0 0 10px;
-}
-
-.filtros {
-    display: flex;
-    gap: 8px;
-    margin: 25px 0;
-    flex-wrap: wrap;
-}
-
-.filtro {
-    border: 1px solid var(--borda);
-    border-radius: 25px;
-    background: white;
-    padding: 9px 18px;
-}
-
-.filtro.ativo {
-    background: var(--texto);
-    color: white;
-}
-
-.catalogo {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 24px;
-}
-
-.card {
-    background: white;
-    border: 1px solid var(--borda);
-    border-radius: 10px;
-    overflow: hidden;
-    box-shadow: 0 4px 15px #00000008;
-}
-
-.card-conteudo {
-    padding: 20px;
-}
-
-.card h3 {
-    font-family: Georgia, serif;
-    font-size: 24px;
-    margin: 0 0 12px;
-}
-
-.card p {
-    color: #746a60;
-    line-height: 1.5;
-}
-
-.card .botao {
-    width: 100%;
-    margin-top: 15px;
-}
-
-/* Carrossel */
-
-.carrossel {
-    position: relative;
-    overflow: hidden;
-    aspect-ratio: 4/3;
-    background: #e5ded3;
-}
-
-.carrossel img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
-
-.seta {
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 34px;
-    height: 34px;
-    border: none;
-    border-radius: 50%;
-    background: #ffffffe0;
-    font-size: 24px;
-}
-
-.anterior {
-    left: 10px;
-}
-
-.proxima {
-    right: 10px;
-}
-
-.indicadores {
-    position: absolute;
-    bottom: 12px;
-    width: 100%;
-    display: flex;
-    justify-content: center;
-    gap: 6px;
-}
-
-.ponto {
-    width: 9px;
-    height: 9px;
-    border-radius: 50%;
-    border: 1px solid white;
-    background: #ffffff70;
-    padding: 0;
-}
-
-.ponto.ativo {
-    background: white;
-}
-
-/* Disponibilidade */
-
-.status {
-    display: inline-block;
-    padding: 6px 10px;
-    border-radius: 20px;
-    font-size: 12px;
-    font-weight: bold;
-}
-
-.disponivel {
-    background: #e2f0e5;
-    color: var(--verde);
-}
-
-.vendido {
-    background: #eeeae5;
-    color: #777;
-}
-
-.carrossel .status {
-    position: absolute;
-    top: 12px;
-    left: 12px;
-}
-
-/* Painel administrativo */
-
-.admin-topo {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 15px;
-}
-
-.estatisticas {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 16px;
-    margin: 25px 0;
-}
-
-.estatistica {
-    background: white;
-    padding: 22px;
-    border: 1px solid var(--borda);
-    border-radius: 8px;
-}
-
-.estatistica strong {
-    display: block;
-    font-size: 32px;
-    margin-bottom: 6px;
-}
-
-.admin-item {
-    display: flex;
-    align-items: center;
-    padding: 18px;
-    gap: 18px;
-    background: white;
-    border-bottom: 1px solid var(--borda);
-}
-
-.admin-item img {
-    width: 100px;
-    height: 80px;
-    object-fit: cover;
-    border-radius: 6px;
-}
-
-.admin-info {
-    flex: 1;
-}
-
-.admin-info h3 {
-    margin: 0 0 10px;
-}
-
-.acoes {
-    display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
-}
-
-.excluir {
-    background: transparent;
-    border: none;
-    color: #ad3535;
-}
-
-/* Janelas */
-
-dialog {
-    width: min(450px, 92%);
-    border: 1px solid var(--borda);
-    border-radius: 12px;
-    padding: 30px;
-    color: var(--texto);
-}
-
-dialog::backdrop {
-    background: #00000080;
-}
-
-dialog h2 {
-    font-family: Georgia, serif;
-    margin-top: 0;
-}
-
-dialog label {
-    display: block;
-    margin: 15px 0 7px;
-}
-
-dialog input,
-dialog textarea {
-    width: 100%;
-    padding: 12px;
-    border: 1px solid var(--borda);
-    border-radius: 6px;
-}
-
-dialog .botao {
-    width: 100%;
-    margin-top: 20px;
-}
-
-.fechar {
-    float: right;
-    background: transparent;
-    border: none;
-    font-size: 24px;
-}
-
-.erro {
-    color: #ad3535;
-}
-
-footer {
-    border-top: 1px solid var(--borda);
-    text-align: center;
-    padding: 25px;
-    color: #746a60;
-}
-
-/* Responsividade */
-
-@media (max-width: 800px) {
-    .catalogo {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    .hero {
-        grid-template-columns: 1fr;
-    }
-
-    .hero-texto {
-        padding: 40px 24px;
-    }
-
-    .admin-item {
-        flex-wrap: wrap;
-    }
-}
-
-@media (max-width: 520px) {
-    header {
-        padding: 18px 12px;
-    }
-
-    .logo {
-        font-size: 20px;
-    }
-
-    nav {
-        gap: 8px;
-        font-size: 12px;
-    }
-
-    .catalogo {
-        grid-template-columns: 1fr;
-    }
-
-    .admin-topo {
-        align-items: flex-start;
-        flex-direction: column;
-    }
-
-    .estatistica {
-        padding: 12px;
-        font-size: 12px;
-    }
-
-    .estatistica strong {
-        font-size: 24px;
-    }
-}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Marcenaria Artesanal</title>
+
+    <style>
+        :root {
+            --marrom: #67472f;
+            --fundo: #faf7f0;
+            --texto: #302820;
+            --verde: #32644a;
+            --borda: #e5ded3;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: var(--fundo);
+            color: var(--texto);
+        }
+
+        button,
+        input,
+        textarea {
+            font: inherit;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+
+        /* Cabeçalho */
+
+        header {
+            background: white;
+            padding: 20px 6%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            border-bottom: 1px solid var(--borda);
+        }
+
+        .logo {
+            font-family: Georgia, serif;
+            font-size: 26px;
+            font-weight: bold;
+        }
+
+        .logo small {
+            display: block;
+            font-family: Arial, sans-serif;
+            font-size: 11px;
+            letter-spacing: 4px;
+            margin-top: 5px;
+        }
+
+        nav {
+            display: flex;
+            gap: 15px;
+        }
+
+        nav button {
+            border: none;
+            background: transparent;
+            color: var(--texto);
+        }
+
+        /* Apresentação */
+
+        .hero {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            background: #eee6da;
+            min-height: 410px;
+        }
+
+        .hero-texto {
+            padding: 60px 12%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        .hero h1 {
+            font-family: Georgia, serif;
+            font-size: clamp(40px, 5vw, 72px);
+            margin: 0 0 20px;
+        }
+
+        .hero h1 em {
+            color: var(--marrom);
+        }
+
+        .hero p {
+            color: #746a60;
+            line-height: 1.7;
+            margin-bottom: 25px;
+        }
+
+        .hero img {
+            width: 100%;
+            height: 100%;
+            min-height: 350px;
+            object-fit: cover;
+        }
+
+        /* Botões */
+
+        .botao {
+            background: var(--marrom);
+            border: none;
+            color: white;
+            padding: 13px 20px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .botao:hover {
+            background: #503522;
+        }
+
+        .botao:disabled {
+            background: #dedbd6;
+            color: #888;
+            cursor: not-allowed;
+        }
+
+        .secundario {
+            border: 1px solid var(--borda);
+            background: white;
+            padding: 10px 15px;
+            border-radius: 6px;
+        }
+
+        /* Catálogo */
+
+        .conteudo {
+            max-width: 1250px;
+            margin: auto;
+            padding: 50px 24px;
+        }
+
+        .titulo {
+            font-family: Georgia, serif;
+            font-size: 34px;
+            margin: 0 0 10px;
+        }
+
+        .filtros {
+            display: flex;
+            gap: 8px;
+            margin: 25px 0;
+            flex-wrap: wrap;
+        }
+
+        .filtro {
+            border: 1px solid var(--borda);
+            border-radius: 25px;
+            background: white;
+            padding: 9px 18px;
+        }
+
+        .filtro.ativo {
+            background: var(--texto);
+            color: white;
+        }
+
+        .catalogo {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .card {
+            background: white;
+            border: 1px solid var(--borda);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px #00000008;
+        }
+
+        .card-conteudo {
+            padding: 20px;
+        }
+
+        .card h3 {
+            font-family: Georgia, serif;
+            font-size: 24px;
+            margin: 0 0 12px;
+        }
+
+        .card p {
+            color: #746a60;
+            line-height: 1.5;
+        }
+
+        .card .botao {
+            width: 100%;
+            margin-top: 15px;
+        }
+
+        /* Carrossel */
+
+        .carrossel {
+            position: relative;
+            overflow: hidden;
+            aspect-ratio: 4/3;
+            background: #e5ded3;
+        }
+
+        .carrossel img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .seta {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 34px;
+            height: 34px;
+            border: none;
+            border-radius: 50%;
+            background: #ffffffe0;
+            font-size: 24px;
+        }
+
+        .anterior {
+            left: 10px;
+        }
+
+        .proxima {
+            right: 10px;
+        }
+
+        .indicadores {
+            position: absolute;
+            bottom: 12px;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .ponto {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            border: 1px solid white;
+            background: #ffffff70;
+            padding: 0;
+        }
+
+        .ponto.ativo {
+            background: white;
+        }
+
+        /* Disponibilidade */
+
+        .status {
+            display: inline-block;
+            padding: 6px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .disponivel {
+            background: #e2f0e5;
+            color: var(--verde);
+        }
+
+        .vendido {
+            background: #eeeae5;
+            color: #777;
+        }
+
+        .carrossel .status {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+        }
+
+        /* Painel administrativo */
+
+        .admin-topo {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .estatisticas {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin: 25px 0;
+        }
+
+        .estatistica {
+            background: white;
+            padding: 22px;
+            border: 1px solid var(--borda);
+            border-radius: 8px;
+        }
+
+        .estatistica strong {
+            display: block;
+            font-size: 32px;
+            margin-bottom: 6px;
+        }
+
+        .admin-item {
+            display: flex;
+            align-items: center;
+            padding: 18px;
+            gap: 18px;
+            background: white;
+            border-bottom: 1px solid var(--borda);
+        }
+
+        .admin-item img {
+            width: 100px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 6px;
+        }
+
+        .admin-info {
+            flex: 1;
+        }
+
+        .admin-info h3 {
+            margin: 0 0 10px;
+        }
+
+        .acoes {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .excluir {
+            background: transparent;
+            border: none;
+            color: #ad3535;
+        }
+
+        /* Janelas */
+
+        dialog {
+            width: min(450px, 92%);
+            border: 1px solid var(--borda);
+            border-radius: 12px;
+            padding: 30px;
+            color: var(--texto);
+        }
+
+        dialog::backdrop {
+            background: #00000080;
+        }
+
+        dialog h2 {
+            font-family: Georgia, serif;
+            margin-top: 0;
+        }
+
+        dialog label {
+            display: block;
+            margin: 15px 0 7px;
+        }
+
+        dialog input,
+        dialog textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--borda);
+            border-radius: 6px;
+        }
+
+        dialog .botao {
+            width: 100%;
+            margin-top: 20px;
+        }
+
+        .fechar {
+            float: right;
+            background: transparent;
+            border: none;
+            font-size: 24px;
+        }
+
+        .erro {
+            color: #ad3535;
+        }
+
+        footer {
+            border-top: 1px solid var(--borda);
+            text-align: center;
+            padding: 25px;
+            color: #746a60;
+        }
+
+        /* Responsividade */
+
+        @media (max-width: 800px) {
+            .catalogo {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .hero {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-texto {
+                padding: 40px 24px;
+            }
+
+            .admin-item {
+                flex-wrap: wrap;
+            }
+        }
+
+        @media (max-width: 520px) {
+            header {
+                padding: 18px 12px;
+            }
+
+            .logo {
+                font-size: 20px;
+            }
+
+            nav {
+                gap: 8px;
+                font-size: 12px;
+            }
+
+            .catalogo {
+                grid-template-columns: 1fr;
+            }
+
+            .admin-topo {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .estatistica {
+                padding: 12px;
+                font-size: 12px;
+            }
+
+            .estatistica strong {
+                font-size: 24px;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
-<header>
-    <div class="logo">
-        Marcenaria
-        <small>ARTESANAL</small>
-    </div>
-
-    <nav>
-        <button onclick="abrirVitrine()">Vitrine</button>
-        <button onclick="abrirAdmin()">Área administrativa</button>
-    </nav>
-</header>
-
-<!-- Área pública -->
-
-<main id="vitrine">
-
-    <section class="hero">
-
-        <div class="hero-texto">
-            <h1>Móveis com <em>história.</em></h1>
-
-            <p>
-                Conheça nossos trabalhos artesanais
-                e encontre peças que dão vida à sua casa.
-            </p>
-
-            <a class="botao" href="#produtos">
-                Conhecer móveis
-            </a>
+    <header>
+        <div class="logo">
+            Marcenaria
+            <small>ARTESANAL</small>
         </div>
 
-        <img src="fotos/capa.jpg" alt="Marcenaria artesanal">
+        <nav>
+            <button onclick="abrirVitrine()">Vitrine</button>
+            <button onclick="abrirAdmin()">Área administrativa</button>
+        </nav>
+    </header>
 
-    </section>
+    <!-- Área pública -->
 
-    <section class="conteudo" id="produtos">
+    <main id="vitrine">
 
-        <h2 class="titulo">Conheça nossos móveis</h2>
+        <section class="hero">
 
-        <p>Explore as fotos de cada peça.</p>
+            <div class="hero-texto">
+                <h1>Móveis com <em>história.</em></h1>
 
-        <div class="filtros">
+                <p>
+                    Conheça nossos trabalhos artesanais
+                    e encontre peças que dão vida à sua casa.
+                </p>
 
-            <button class="filtro ativo" data-filtro="todos">
-                Todos
-            </button>
+                <a class="botao" href="#produtos">
+                    Conhecer móveis
+                </a>
+            </div>
 
-            <button class="filtro" data-filtro="disponiveis">
-                Disponíveis
-            </button>
+            <img src="fotos/capa.jpg" alt="Marcenaria artesanal">
 
-            <button class="filtro" data-filtro="vendidos">
-                Vendidos
-            </button>
+        </section>
 
-        </div>
+        <section class="conteudo" id="produtos">
 
-        <div class="catalogo" id="catalogo"></div>
+            <h2 class="titulo">Conheça nossos móveis</h2>
 
-    </section>
+            <p>Explore as fotos de cada peça.</p>
 
-</main>
+            <div class="filtros">
 
-<!-- Painel administrativo -->
-
-<main id="admin" hidden>
-
-    <section class="conteudo">
-
-        <div class="admin-topo">
-
-            <h1 class="titulo">Meus móveis</h1>
-
-            <div class="acoes">
-                <button class="secundario" onclick="sair()">
-                    Sair
+                <button class="filtro ativo" data-filtro="todos">
+                    Todos
                 </button>
 
-                <button class="botao" onclick="novoMovel()">
-                    + Novo móvel
+                <button class="filtro" data-filtro="disponiveis">
+                    Disponíveis
                 </button>
+
+                <button class="filtro" data-filtro="vendidos">
+                    Vendidos
+                </button>
+
             </div>
 
-        </div>
+            <div class="catalogo" id="catalogo"></div>
 
-        <div class="estatisticas">
+        </section>
 
-            <div class="estatistica">
-                <strong id="total">0</strong>
-                Total de móveis
+    </main>
+
+    <!-- Painel administrativo -->
+
+    <main id="admin" hidden>
+
+        <section class="conteudo">
+
+            <div class="admin-topo">
+
+                <h1 class="titulo">Meus móveis</h1>
+
+                <div class="acoes">
+                    <button class="secundario" onclick="sair()">
+                        Sair
+                    </button>
+
+                    <button id="btnNovoMovel" class="botao" onclick="novoMovel()">
+                        + Novo móvel
+                    </button>
+                </div>
+
             </div>
 
-            <div class="estatistica">
-                <strong id="disponiveis">0</strong>
-                Disponíveis
+            <div class="estatisticas">
+
+                <div class="estatistica">
+                    <strong id="total">0</strong>
+                    Total de móveis
+                </div>
+
+                <div class="estatistica">
+                    <strong id="disponiveis">0</strong>
+                    Disponíveis
+                </div>
+
+                <div class="estatistica">
+                    <strong id="vendidos">0</strong>
+                    Vendidos
+                </div>
+
             </div>
 
-            <div class="estatistica">
-                <strong id="vendidos">0</strong>
-                Vendidos
-            </div>
+            <div id="listaAdmin"></div>
 
-        </div>
+        </section>
 
-        <div id="listaAdmin"></div>
+    </main>
 
-    </section>
+    <!-- Login -->
 
-</main>
+    <dialog id="login">
 
-<!-- Login -->
+        <button class="fechar" onclick="login.close()">×</button>
 
-<dialog id="login">
+        <h2>Acesso administrativo</h2>
 
-    <button class="fechar" onclick="login.close()">×</button>
+        <form id="formLogin">
 
-    <h2>Acesso administrativo</h2>
+            <label>Senha</label>
 
-    <form id="formLogin">
+            <input type="password" id="senha" placeholder="Digite sua senha" required>
 
-        <label>Senha</label>
+            <p class="erro" id="erroLogin"></p>
 
-        <input
-            type="password"
-            id="senha"
-            placeholder="Digite sua senha"
-            required
-        >
+            <button class="botao" type="submit">
+                Entrar
+            </button>
 
-        <p class="erro" id="erroLogin"></p>
+        </form>
 
-        <button class="botao" type="submit">
-            Entrar
-        </button>
+    </dialog>
 
-    </form>
+    <!-- Cadastro e edição -->
 
-</dialog>
+    <dialog id="modalMovel">
 
-<!-- Cadastro e edição -->
+        <button class="fechar" onclick="modalMovel.close()">×</button>
 
-<dialog id="modalMovel">
+        <h2 id="tituloModal">Cadastrar móvel</h2>
 
-    <button class="fechar" onclick="modalMovel.close()">×</button>
+        <form id="formMovel">
 
-    <h2 id="tituloModal">Cadastrar móvel</h2>
+            <label>Nome do móvel</label>
+            <input id="nomeMovel" required>
 
-    <form id="formMovel">
+            <label>Descrição</label>
+            <textarea id="descricaoMovel" rows="3"></textarea>
 
-        <label>Nome do móvel</label>
-        <input id="nomeMovel" required>
+            <label>Preço (opcional)</label>
+            <input id="precoMovel" placeholder="R$ 0,00">
 
-        <label>Descrição</label>
-        <textarea id="descricaoMovel" rows="3"></textarea>
+            <label>Fotografias</label>
+            <input type="file" id="fotosMovel" accept="image/*" multiple>
 
-        <label>Preço (opcional)</label>
-        <input id="precoMovel" placeholder="R$ 0,00">
+            <p class="erro" id="erroMovel"></p>
 
-        <label>Fotografias</label>
-        <input
-            type="file"
-            id="fotosMovel"
-            accept="image/*"
-            multiple
-        >
+            <button class="botao" type="submit">
+                Salvar móvel
+            </button>
 
-        <p class="erro" id="erroMovel"></p>
+        </form>
 
-        <button class="botao" type="submit">
-            Salvar móvel
-        </button>
+    </dialog>
 
-    </form>
+    <footer>
+        Marcenaria Artesanal — Todos os direitos reservados.
+    </footer>
 
-</dialog>
+    <script>
 
-<footer>
-    Marcenaria Artesanal — Todos os direitos reservados.
-</footer>
+        // CONFIGURAÇÕES
 
-<script>
+        const SENHA_ADMIN = "1234";
+        const SENHA_DIACONO = "5678";
 
-// CONFIGURAÇÕES
+        let perfil = null;
 
-const SENHA_ADMIN = "1234";
+        // Coloque o número do WhatsApp futuramente.
+        // Exemplo: 5542999999999
+        const WHATSAPP = "";
 
-// Coloque o número do WhatsApp futuramente.
-// Exemplo: 5542999999999
-const WHATSAPP = "";
+        // Móveis cadastrados inicialmente
 
-// Móveis cadastrados inicialmente
+        const moveisIniciais = [
 
-const moveisIniciais = [
+            {
+                id: 1,
+                nome: "Mesa de jantar",
+                descricao: "Mesa artesanal em madeira maciça.",
+                preco: "",
+                vendido: false,
+                fotos: [
+                    "fotos/mesa/1.jpg",
+                    "fotos/mesa/2.jpg",
+                    "fotos/mesa/3.jpg"
+                ]
+            },
 
-    {
-        id: 1,
-        nome: "Mesa de jantar",
-        descricao: "Mesa artesanal em madeira maciça.",
-        preco: "",
-        vendido: false,
-        fotos: [
-            "fotos/mesa/1.jpg",
-            "fotos/mesa/2.jpg",
-            "fotos/mesa/3.jpg"
-        ]
-    },
+            {
+                id: 2,
+                nome: "Armário de madeira",
+                descricao: "Armário com acabamento artesanal.",
+                preco: "",
+                vendido: false,
+                fotos: [
+                    "fotos/armario/1.jpg",
+                    "fotos/armario/2.jpg"
+                ]
+            },
 
-    {
-        id: 2,
-        nome: "Armário de madeira",
-        descricao: "Armário com acabamento artesanal.",
-        preco: "",
-        vendido: false,
-        fotos: [
-            "fotos/armario/1.jpg",
-            "fotos/armario/2.jpg"
-        ]
-    },
+            {
+                id: 3,
+                nome: "Banco de madeira",
+                descricao: "Banco rústico em madeira maciça.",
+                preco: "",
+                vendido: true,
+                fotos: [
+                    "fotos/banco/1.jpg",
+                    "fotos/banco/2.jpg"
+                ]
+            }
 
-    {
-        id: 3,
-        nome: "Banco de madeira",
-        descricao: "Banco rústico em madeira maciça.",
-        preco: "",
-        vendido: true,
-        fotos: [
-            "fotos/banco/1.jpg",
-            "fotos/banco/2.jpg"
-        ]
-    }
+        ];
 
-];
+        let moveis;
 
-let moveis;
+        try {
+            moveis = JSON.parse(localStorage.getItem("moveis"))
+                || moveisIniciais;
+        } catch {
+            moveis = moveisIniciais;
+        }
 
-try {
-    moveis = JSON.parse(localStorage.getItem("moveis"))
-        || moveisIniciais;
-} catch {
-    moveis = moveisIniciais;
-}
+        let autenticado = false;
+        let filtroAtual = "todos";
+        let idEdicao = null;
+        let intervalos = [];
 
-let autenticado = false;
-let filtroAtual = "todos";
-let idEdicao = null;
-let intervalos = [];
+        function elemento(id) {
+            return document.getElementById(id);
+        }
 
-function elemento(id) {
-    return document.getElementById(id);
-}
+        function escapar(texto) {
+            return String(texto ?? "")
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#39;");
+        }
 
-function escapar(texto) {
-    return String(texto ?? "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#39;");
-}
+        // Salvamento local
 
-// Salvamento local
+        function salvar() {
+            try {
+                localStorage.setItem("moveis", JSON.stringify(moveis));
+                return true;
+            } catch {
+                alert("O armazenamento do navegador está cheio.");
+                return false;
+            }
+        }
 
-function salvar() {
-    try {
-        localStorage.setItem("moveis", JSON.stringify(moveis));
-        return true;
-    } catch {
-        alert("O armazenamento do navegador está cheio.");
-        return false;
-    }
-}
+        // Catálogo
 
-// Catálogo
+        function renderizarCatalogo() {
 
-function renderizarCatalogo() {
+            intervalos.forEach(clearInterval);
+            intervalos = [];
 
-    intervalos.forEach(clearInterval);
-    intervalos = [];
+            const catalogo = elemento("catalogo");
 
-    const catalogo = elemento("catalogo");
+            catalogo.innerHTML = "";
 
-    catalogo.innerHTML = "";
+            const lista = moveis.filter(movel => {
 
-    const lista = moveis.filter(movel => {
+                if (filtroAtual === "disponiveis")
+                    return !movel.vendido;
 
-        if (filtroAtual === "disponiveis")
-            return !movel.vendido;
+                if (filtroAtual === "vendidos")
+                    return movel.vendido;
 
-        if (filtroAtual === "vendidos")
-            return movel.vendido;
+                return true;
 
-        return true;
+            });
 
-    });
+            lista.forEach(movel => {
 
-    lista.forEach(movel => {
+                const card = document.createElement("article");
 
-        const card = document.createElement("article");
+                card.className = "card";
 
-        card.className = "card";
-
-        card.innerHTML = `
+                card.innerHTML = `
             <div class="carrossel">
 
                 <img
@@ -780,9 +776,8 @@ function renderizarCatalogo() {
                     alt="${escapar(movel.nome)}"
                 >
 
-                <span class="status ${
-                    movel.vendido ? "vendido" : "disponivel"
-                }">
+                <span class="status ${movel.vendido ? "vendido" : "disponivel"
+                    }">
                     ${movel.vendido ? "Vendido" : "Disponível"}
                 </span>
 
@@ -811,201 +806,234 @@ function renderizarCatalogo() {
             </div>
         `;
 
-        catalogo.appendChild(card);
+                catalogo.appendChild(card);
 
-        card.querySelector(".comprar").onclick = () => {
-            comprar(movel.id);
-        };
+                card.querySelector(".comprar").onclick = () => {
+                    comprar(movel.id);
+                };
 
-        iniciarCarrossel(card, movel.fotos);
-
-    });
-
-    if (!lista.length) {
-        catalogo.innerHTML = "<p>Nenhum móvel encontrado.</p>";
-    }
-
-}
-
-// Carrossel automático
-
-function iniciarCarrossel(card, fotos) {
-
-    let atual = 0;
-
-    const imagem = card.querySelector(".carrossel img");
-    const indicadores = card.querySelector(".indicadores");
-    const anterior = card.querySelector(".anterior");
-    const proxima = card.querySelector(".proxima");
-
-    fotos.forEach((foto, indice) => {
-
-        const ponto = document.createElement("button");
-
-        ponto.className = "ponto";
-
-        ponto.onclick = () => mostrarFoto(indice);
-
-        indicadores.appendChild(ponto);
-
-    });
-
-    function mostrarFoto(indice) {
-
-        atual = (indice + fotos.length) % fotos.length;
-
-        imagem.src = fotos[atual];
-
-        indicadores.querySelectorAll(".ponto")
-            .forEach((ponto, indice) => {
-
-                ponto.classList.toggle("ativo", indice === atual);
+                iniciarCarrossel(card, movel.fotos);
 
             });
 
-    }
+            if (!lista.length) {
+                catalogo.innerHTML = "<p>Nenhum móvel encontrado.</p>";
+            }
 
-    anterior.onclick = () => mostrarFoto(atual - 1);
-
-    proxima.onclick = () => mostrarFoto(atual + 1);
-
-    mostrarFoto(0);
-
-    if (fotos.length <= 1) {
-
-        anterior.hidden = true;
-        proxima.hidden = true;
-
-        return;
-
-    }
-
-    intervalos.push(setInterval(() => {
-
-        if (!document.hidden && !elemento("vitrine").hidden) {
-            mostrarFoto(atual + 1);
         }
 
-    }, 4000));
+        // Carrossel automático
 
-}
+        function iniciarCarrossel(card, fotos) {
 
-// Filtros
+            let atual = 0;
 
-document.querySelectorAll(".filtro").forEach(botao => {
+            const imagem = card.querySelector(".carrossel img");
+            const indicadores = card.querySelector(".indicadores");
+            const anterior = card.querySelector(".anterior");
+            const proxima = card.querySelector(".proxima");
 
-    botao.onclick = () => {
+            fotos.forEach((foto, indice) => {
 
-        filtroAtual = botao.dataset.filtro;
+                const ponto = document.createElement("button");
 
-        document.querySelectorAll(".filtro")
-            .forEach(b => b.classList.remove("ativo"));
+                ponto.className = "ponto";
 
-        botao.classList.add("ativo");
+                ponto.onclick = () => mostrarFoto(indice);
 
-        renderizarCatalogo();
+                indicadores.appendChild(ponto);
 
-    };
+            });
+
+            function mostrarFoto(indice) {
+
+                atual = (indice + fotos.length) % fotos.length;
+
+                imagem.src = fotos[atual];
+
+                indicadores.querySelectorAll(".ponto")
+                    .forEach((ponto, indice) => {
+
+                        ponto.classList.toggle("ativo", indice === atual);
+
+                    });
+
+            }
+
+            anterior.onclick = () => mostrarFoto(atual - 1);
+
+            proxima.onclick = () => mostrarFoto(atual + 1);
+
+            mostrarFoto(0);
+
+            if (fotos.length <= 1) {
+
+                anterior.hidden = true;
+                proxima.hidden = true;
+
+                return;
+
+            }
+
+            intervalos.push(setInterval(() => {
+
+                if (!document.hidden && !elemento("vitrine").hidden) {
+                    mostrarFoto(atual + 1);
+                }
+
+            }, 4000));
+
+        }
+
+        // Filtros
+
+        document.querySelectorAll(".filtro").forEach(botao => {
+
+            botao.onclick = () => {
+
+                filtroAtual = botao.dataset.filtro;
+
+                document.querySelectorAll(".filtro")
+                    .forEach(b => b.classList.remove("ativo"));
+
+                botao.classList.add("ativo");
+
+                renderizarCatalogo();
+
+            };
+
+        });
+
+        // Compra
+
+        function comprar(id) {
+
+            const movel = moveis.find(m => m.id === id);
+
+            if (!movel || movel.vendido) return;
+
+            const mensagem =
+                `Olá! Tenho interesse no móvel ${movel.nome}.`;
+
+            if (!WHATSAPP) {
+
+                alert(
+                    mensagem +
+                    "\n\nNa versão definitiva, este botão abrirá o WhatsApp."
+                );
+
+                return;
+
+            }
+
+            window.open(
+                `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(mensagem)}`,
+                "_blank",
+                "noopener"
+            );
+
+        }
+
+        // Login
+
+        elemento("formLogin").addEventListener("submit", evento => {
+
+            evento.preventDefault();
+
+            const senha = elemento("senha").value;
+
+            if (senha === SENHA_ADMIN) {
+
+                perfil = "admin";
+
+            } else if (senha === SENHA_DIACONO) {
+
+                perfil = "diacono";
+
+            } else {
+
+                elemento("erroLogin").textContent = "Senha incorreta.";
+
+                return;
+
+            }
+
+            autenticado = true;
+
+            elemento("login").close();
+
+            abrirAdmin();
+
+        });
+
+        evento.preventDefault();
+
+        if (elemento("senha").value === SENHA_ADMIN) {
+
+            autenticado = true;
+
+            elemento("login").close();
+
+            abrirAdmin();
+
+        } else {
+
+            elemento("erroLogin").textContent = "Senha incorreta.";
+
+        }
 
 });
 
-// Compra
+        function abrirAdmin() {
 
-function comprar(id) {
+            if (!autenticado) {
 
-    const movel = moveis.find(m => m.id === id);
+                elemento("senha").value = "";
+                elemento("erroLogin").textContent = "";
+                elemento("login").showModal();
 
-    if (!movel || movel.vendido) return;
+                return;
 
-    const mensagem =
-        `Olá! Tenho interesse no móvel ${movel.nome}.`;
+            }
 
-    if (!WHATSAPP) {
+            elemento("vitrine").hidden = true;
+            elemento("admin").hidden = false;
 
-        alert(
-            mensagem +
-            "\n\nNa versão definitiva, este botão abrirá o WhatsApp."
-        );
+            renderizarAdmin();
 
-        return;
+            window.scrollTo(0, 0);
 
-    }
+        }
 
-    window.open(
-        `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(mensagem)}`,
-        "_blank",
-        "noopener"
-    );
+        function abrirVitrine() {
 
-}
+            elemento("admin").hidden = true;
+            elemento("vitrine").hidden = false;
 
-// Login
+            renderizarCatalogo();
 
-elemento("formLogin").addEventListener("submit", evento => {
+            window.scrollTo(0, 0);
 
-    evento.preventDefault();
-
-    if (elemento("senha").value === SENHA_ADMIN) {
-
-        autenticado = true;
-
-        elemento("login").close();
-
-        abrirAdmin();
-
-    } else {
-
-        elemento("erroLogin").textContent = "Senha incorreta.";
-
-    }
-
-});
-
-function abrirAdmin() {
-
-    if (!autenticado) {
-
-        elemento("senha").value = "";
-        elemento("erroLogin").textContent = "";
-        elemento("login").showModal();
-
-        return;
-
-    }
-
-    elemento("vitrine").hidden = true;
-    elemento("admin").hidden = false;
-
-    renderizarAdmin();
-
-    window.scrollTo(0, 0);
-
-}
-
-function abrirVitrine() {
-
-    elemento("admin").hidden = true;
-    elemento("vitrine").hidden = false;
-
-    renderizarCatalogo();
-
-    window.scrollTo(0, 0);
-
-}
+        }
 
 function sair() {
 
     autenticado = false;
+    perfil = null;
 
     abrirVitrine();
 
 }
 
-// Painel administrativo
+        // Painel administrativo
 
 function renderizarAdmin() {
 
-    if (!autenticado) return;
+if (!autenticado || perfil !== "admin") return;
+
+    const administrador = perfil === "admin";
+
+    elemento("btnNovoMovel").hidden = !administrador;
 
     elemento("total").textContent = moveis.length;
 
@@ -1044,6 +1072,82 @@ function renderizarAdmin() {
 
             <div class="acoes">
 
+                ${administrador ? `
+                    <button class="secundario editar">
+                        Editar
+                    </button>
+                ` : ""}
+
+                <button class="botao alterar">
+                    ${movel.vendido ? "Reativar" : "Marcar vendido"}
+                </button>
+
+                ${administrador ? `
+                    <button class="excluir">
+                        Excluir
+                    </button>
+                ` : ""}
+
+            </div>
+        `;
+
+        if (administrador) {
+
+            item.querySelector(".editar").onclick =
+                () => editarMovel(movel.id);
+
+            item.querySelector(".excluir").onclick =
+                () => excluirMovel(movel.id);
+
+        }
+
+        item.querySelector(".alterar").onclick =
+            () => alterarStatus(movel.id);
+
+        lista.appendChild(item);
+
+    });
+
+}
+
+if (!autenticado || perfil !== "admin") return;
+
+            elemento("total").textContent = moveis.length;
+
+            elemento("disponiveis").textContent =
+                moveis.filter(m => !m.vendido).length;
+
+            elemento("vendidos").textContent =
+                moveis.filter(m => m.vendido).length;
+
+            const lista = elemento("listaAdmin");
+
+            lista.innerHTML = "";
+
+            moveis.forEach(movel => {
+
+                const item = document.createElement("div");
+
+                item.className = "admin-item";
+
+                item.innerHTML = `
+            <img src="${escapar(movel.fotos[0])}">
+
+            <div class="admin-info">
+
+                <h3>${escapar(movel.nome)}</h3>
+
+                <span class="status ${movel.vendido ? "vendido" : "disponivel"
+                    }">
+
+                    ${movel.vendido ? "Vendido" : "Disponível"}
+
+                </span>
+
+            </div>
+
+            <div class="acoes">
+
                 <button class="secundario editar">
                     Editar
                 </button>
@@ -1059,209 +1163,210 @@ function renderizarAdmin() {
             </div>
         `;
 
-        item.querySelector(".editar").onclick =
-            () => editarMovel(movel.id);
+                item.querySelector(".editar").onclick =
+                    () => editarMovel(movel.id);
 
-        item.querySelector(".alterar").onclick =
-            () => alterarStatus(movel.id);
+                item.querySelector(".alterar").onclick =
+                    () => alterarStatus(movel.id);
 
-        item.querySelector(".excluir").onclick =
-            () => excluirMovel(movel.id);
+                item.querySelector(".excluir").onclick =
+                    () => excluirMovel(movel.id);
 
-        lista.appendChild(item);
+                lista.appendChild(item);
 
-    });
-
-}
-
-// Alterar disponibilidade
-
-function alterarStatus(id) {
-
-    if (!autenticado) return;
-
-    const movel = moveis.find(m => m.id === id);
-
-    if (!movel) return;
-
-    movel.vendido = !movel.vendido;
-
-    salvar();
-
-    renderizarAdmin();
-    renderizarCatalogo();
-
-}
-
-// Excluir
-
-function excluirMovel(id) {
-
-    if (!autenticado) return;
-
-    if (!confirm("Deseja excluir este móvel?")) return;
-
-    moveis = moveis.filter(m => m.id !== id);
-
-    salvar();
-
-    renderizarAdmin();
-    renderizarCatalogo();
-
-}
-
-// Novo móvel
-
-function novoMovel() {
-
-    if (!autenticado) return;
-
-    idEdicao = null;
-
-    elemento("formMovel").reset();
-    elemento("erroMovel").textContent = "";
-    elemento("tituloModal").textContent = "Cadastrar móvel";
-
-    elemento("modalMovel").showModal();
-
-}
-
-// Editar móvel
-
-function editarMovel(id) {
-
-    if (!autenticado) return;
-
-    const movel = moveis.find(m => m.id === id);
-
-    if (!movel) return;
-
-    idEdicao = id;
-
-    elemento("formMovel").reset();
-    elemento("erroMovel").textContent = "";
-
-    elemento("tituloModal").textContent = "Editar móvel";
-
-    elemento("nomeMovel").value = movel.nome;
-    elemento("descricaoMovel").value = movel.descricao;
-    elemento("precoMovel").value = movel.preco;
-
-    elemento("modalMovel").showModal();
-
-}
-
-// Converter fotografias para armazenamento local
-
-function lerFoto(arquivo) {
-
-    return new Promise((resolve, reject) => {
-
-        const leitor = new FileReader();
-
-        leitor.onload = () => resolve(leitor.result);
-
-        leitor.onerror = reject;
-
-        leitor.readAsDataURL(arquivo);
-
-    });
-
-}
-
-// Salvar cadastro
-
-elemento("formMovel").addEventListener("submit", async evento => {
-
-    evento.preventDefault();
-
-    if (!autenticado) return;
-
-    const arquivos = Array.from(elemento("fotosMovel").files);
-
-    const existente = moveis.find(m => m.id === idEdicao);
-
-    if (!arquivos.length && !existente) {
-
-        elemento("erroMovel").textContent =
-            "Adicione pelo menos uma fotografia.";
-
-        return;
-
-    }
-
-    const tamanho = arquivos.reduce((total, a) => total + a.size, 0);
-
-    if (tamanho > 2800000) {
-
-        elemento("erroMovel").textContent =
-            "Use fotografias de até 2,8 MB no total nesta demonstração.";
-
-        return;
-
-    }
-
-    try {
-
-        const fotos = arquivos.length
-            ? await Promise.all(arquivos.map(lerFoto))
-            : existente.fotos;
-
-        const movel = {
-
-            id: idEdicao || Date.now(),
-
-            nome: elemento("nomeMovel").value.trim(),
-
-            descricao: elemento("descricaoMovel").value.trim(),
-
-            preco: elemento("precoMovel").value.trim(),
-
-            vendido: existente ? existente.vendido : false,
-
-            fotos: fotos
-
-        };
-
-        const listaAnterior = [...moveis];
-
-        if (existente) {
-
-            moveis = moveis.map(m =>
-                m.id === idEdicao ? movel : m
-            );
-
-        } else {
-
-            moveis.push(movel);
+            });
 
         }
 
-        if (!salvar()) {
+        // Alterar disponibilidade
 
-            moveis = listaAnterior;
+        function alterarStatus(id) {
 
-            return;
+if (!autenticado || perfil !== "admin") return;
+
+            const movel = moveis.find(m => m.id === id);
+
+            if (!movel) return;
+
+            movel.vendido = !movel.vendido;
+
+            salvar();
+
+            renderizarAdmin();
+            renderizarCatalogo();
 
         }
 
-        elemento("modalMovel").close();
+        // Excluir
 
-        renderizarAdmin();
+        function excluirMovel(id) {
+
+if (!autenticado || perfil !== "admin") return;
+
+            if (!confirm("Deseja excluir este móvel?")) return;
+
+            moveis = moveis.filter(m => m.id !== id);
+
+            salvar();
+
+            renderizarAdmin();
+            renderizarCatalogo();
+
+        }
+
+        // Novo móvel
+
+        function novoMovel() {
+
+if (!autenticado || perfil !== "admin") return;
+
+            idEdicao = null;
+
+            elemento("formMovel").reset();
+            elemento("erroMovel").textContent = "";
+            elemento("tituloModal").textContent = "Cadastrar móvel";
+
+            elemento("modalMovel").showModal();
+
+        }
+
+        // Editar móvel
+
+        function editarMovel(id) {
+
+if (!autenticado || perfil !== "admin") return;
+
+            const movel = moveis.find(m => m.id === id);
+
+            if (!movel) return;
+
+            idEdicao = id;
+
+            elemento("formMovel").reset();
+            elemento("erroMovel").textContent = "";
+
+            elemento("tituloModal").textContent = "Editar móvel";
+
+            elemento("nomeMovel").value = movel.nome;
+            elemento("descricaoMovel").value = movel.descricao;
+            elemento("precoMovel").value = movel.preco;
+
+            elemento("modalMovel").showModal();
+
+        }
+
+        // Converter fotografias para armazenamento local
+
+        function lerFoto(arquivo) {
+
+            return new Promise((resolve, reject) => {
+
+                const leitor = new FileReader();
+
+                leitor.onload = () => resolve(leitor.result);
+
+                leitor.onerror = reject;
+
+                leitor.readAsDataURL(arquivo);
+
+            });
+
+        }
+
+        // Salvar cadastro
+
+        elemento("formMovel").addEventListener("submit", async evento => {
+
+            evento.preventDefault();
+
+if (!autenticado || perfil !== "admin") return;
+
+            const arquivos = Array.from(elemento("fotosMovel").files);
+
+            const existente = moveis.find(m => m.id === idEdicao);
+
+            if (!arquivos.length && !existente) {
+
+                elemento("erroMovel").textContent =
+                    "Adicione pelo menos uma fotografia.";
+
+                return;
+
+            }
+
+            const tamanho = arquivos.reduce((total, a) => total + a.size, 0);
+
+            if (tamanho > 2800000) {
+
+                elemento("erroMovel").textContent =
+                    "Use fotografias de até 2,8 MB no total nesta demonstração.";
+
+                return;
+
+            }
+
+            try {
+
+                const fotos = arquivos.length
+                    ? await Promise.all(arquivos.map(lerFoto))
+                    : existente.fotos;
+
+                const movel = {
+
+                    id: idEdicao || Date.now(),
+
+                    nome: elemento("nomeMovel").value.trim(),
+
+                    descricao: elemento("descricaoMovel").value.trim(),
+
+                    preco: elemento("precoMovel").value.trim(),
+
+                    vendido: existente ? existente.vendido : false,
+
+                    fotos: fotos
+
+                };
+
+                const listaAnterior = [...moveis];
+
+                if (existente) {
+
+                    moveis = moveis.map(m =>
+                        m.id === idEdicao ? movel : m
+                    );
+
+                } else {
+
+                    moveis.push(movel);
+
+                }
+
+                if (!salvar()) {
+
+                    moveis = listaAnterior;
+
+                    return;
+
+                }
+
+                elemento("modalMovel").close();
+
+                renderizarAdmin();
+                renderizarCatalogo();
+
+            } catch {
+
+                elemento("erroMovel").textContent =
+                    "Não foi possível carregar as fotografias.";
+
+            }
+
+        });
+
         renderizarCatalogo();
 
-    } catch {
-
-        elemento("erroMovel").textContent =
-            "Não foi possível carregar as fotografias.";
-
-    }
-
-});
-
-renderizarCatalogo();
-
-</script>
+    </script>
 
 </body>
+
 </html>
