@@ -469,6 +469,18 @@
                 font-size: 24px;
             }
         }
+        .encomenda {
+    margin-top: 12px;
+    border: 1px solid var(--marrom);
+    color: var(--marrom);
+    background: transparent;
+    font-weight: bold;
+}
+
+.encomenda:hover {
+    background: var(--marrom);
+    color: white;
+}
     </style>
 </head>
 
@@ -504,6 +516,10 @@
                     Conhecer móveis
                 </a>
             </div>
+
+            <button class="secundario encomenda" onclick="fazerEncomenda()">
+    Faça sua encomenda
+</button>
 
             <img src="fotos/capa.jpg" alt="Marcenaria artesanal">
 
@@ -1260,6 +1276,27 @@ if (!autenticado || perfil !== "admin") return;
         });
 
         renderizarCatalogo();
+
+        function fazerEncomenda() {
+
+    const mensagem =
+        "Olá! Gostaria de solicitar um orçamento para um móvel sob medida.";
+
+    if (!WHATSAPP) {
+
+        alert(mensagem + "\n\nSimulação de contato pelo WhatsApp.");
+
+        return;
+
+    }
+
+    window.open(
+        `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(mensagem)}`,
+        "_blank",
+        "noopener"
+    );
+
+}
 
     </script>
 
